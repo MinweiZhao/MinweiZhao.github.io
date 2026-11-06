@@ -43,6 +43,13 @@ const educationPeriods = [
         href: "https://filipbiljecki.com/",
         image: "/supervisor-filip-biljecki.jpg",
       },
+      {
+        name: "Zhuoni Zhang",
+        affiliation: "HKUST(GZ)",
+        institution: "hkust" as const,
+        href: "https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/ZHANG-Zhuoni/znzhang",
+        image: "/supervisor-zhuoni-zhang.jpg",
+      },
     ],
   },
   {
@@ -60,6 +67,13 @@ const educationPeriods = [
         image: "/supervisor-stephen-law.jpg",
       },
       {
+        name: "Mat Disney",
+        affiliation: "UCL",
+        institution: "ucl" as const,
+        href: "https://profiles.ucl.ac.uk/9570-mat-disney",
+        image: "/supervisor-mat-disney.jpg",
+      },
+      {
         name: "Daniele Quercia",
         affiliation: "Nokia Bell Labs",
         institution: "nokia" as const,
@@ -71,7 +85,7 @@ const educationPeriods = [
         affiliation: "Nokia Bell Labs",
         institution: "nokia" as const,
         href: "https://www.nokia.com/people/sanja-scepanovic/",
-        image: "/supervisor-sanja-scepanovic-tinted.jpg",
+        image: "/supervisor-sanja-scepanovic-nokia.jpg",
       },
     ],
   },

@@ -2,6 +2,8 @@
 
 The public homepage is https://minweizhao.github.io/ .
 
+Changes made to the separate ChatGPT Sites version do not automatically update this public homepage. Apply public-facing edits here, commit the source and generated output, and verify the deployed GitHub Pages page.
+
 This repository contains the approved academic website, exported from the existing implementation rather than redesigned. It retains the visual design, Scholar avatar, education and mentor marks, nine publication records with PDF/DOI/BibTeX, twelve student/peer collaborators, and thirteen illustrated news entries. News shows five items per page, supports up to twenty-five items, and supports multiple images with an accessible enlarged view.
 
 The former private-blog landing page has been removed. This export contains no blog editor, database, authentication handlers or private posts.

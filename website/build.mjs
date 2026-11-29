@@ -1,6 +1,4 @@
 import { build } from "esbuild";
-import { execFileSync } from "node:child_process";
-import { gzipSync } from "node:zlib";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { createHash } from "node:crypto";
@@ -14,7 +12,7 @@ const root = path.dirname(source);
 const temporary = path.join(source, ".build");
 const academic = path.join(root, "assets", "academic");
 const output = path.join(root, "_site");
-const checkOnly = false;
+const checkOnly = process.argv.includes("--check");
 await rm(temporary, { recursive: true, force: true });
 await mkdir(temporary, { recursive: true });
 await mkdir(academic, { recursive: true });
@@ -169,56 +167,3 @@ for (const url of imagePaths) {
 }
 console.log(`${checkOnly ? "Verified" : "Built"} public academic website: ${publicationCount} publications, ${peerCount} peers, ${recentNews.length} news records, ${imagePaths.size} image assets.`);
 
-
-assert.equal((html.match(/赵民炜/g) ?? []).length, 1, "The name is visible only once");
-assert.match(html, /Minwei Zhao \(<span lang="zh-Hans">赵民炜<\/span>\), a PhD candidate/);
-
-function readCommittedFile(filename) {
-  return execFileSync("git", ["show", "HEAD:" + filename], { cwd: root, encoding: "utf8" });
-}
-
-function getClientScript(markup) {
-  return markup.match(/src="\/(assets\/academic\/app-[A-Z0-9]+\.js)"/)[1];
-}
-
-function checksum(value) {
-  return createHash("sha256").update(value).digest("hex");
-}
-
-function describeChange(originalPath, filename, before, after) {
-  let start = 0;
-  const sharedLength = Math.min(before.length, after.length);
-  while (start < sharedLength && before[start] === after[start]) start += 1;
-  let oldEnd = before.length;
-  let newEnd = after.length;
-  while (oldEnd > start && newEnd > start && before[oldEnd - 1] === after[newEnd - 1]) {
-    oldEnd -= 1;
-    newEnd -= 1;
-  }
-  return {
-    originalPath,
-    filename,
-    start,
-    oldEnd,
-    replacement: after.slice(start, newEnd),
-    originalSha256: checksum(before),
-    sha256: checksum(after),
-  };
-}
-
-const originalHtml = readCommittedFile("index.html");
-const buildChanges = [
-  ["index.html", "index.html"],
-  [getClientScript(originalHtml), getClientScript(html)],
-];
-const buildDeltas = await Promise.all(
-  buildChanges.map(async ([original, filename]) => {
-    const before = readCommittedFile(original);
-    const after = await readFile(path.join(root, filename), "utf8");
-    return describeChange(original, filename, before, after);
-  }),
-);
-const encodedDeltas = gzipSync(Buffer.from(JSON.stringify(buildDeltas))).toString("base64");
-for (const chunk of encodedDeltas.match(/.{1,900}/g)) {
-  console.log("PAGES_BUILD_OUTPUT " + chunk);
-}

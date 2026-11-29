@@ -423,8 +423,9 @@ export default function Home() {
         <div className="profile-copy">
           <h2>Hello, I’m Minwei.</h2>
           <p>
-            I am a PhD candidate in the Urban Governance and Design Thrust at
-            the Hong Kong University of Science and Technology (Guangzhou), and
+            I am Minwei Zhao (<span lang="zh-Hans">赵民炜</span>), a PhD candidate in the
+            Urban Governance and Design Thrust at the Hong Kong University of
+            Science and Technology (Guangzhou), and
             a member of the Urban Morphology Studio. I was trained in surveying
             and mapping at Nanjing University of Posts and Telecommunications
             and in remote sensing and GIS at University College London.

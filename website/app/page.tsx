@@ -116,6 +116,46 @@ const educationPeriods = [
 
 const publications = [
   {
+    year: "2027",
+    venue: "AAAI",
+    title: "GeoFedGNN: Unifying Urban Graph Federation through Ownership-Conditioned Transfer",
+    authors:
+      "Minwei Zhao, Guangyu Xiang, Zhecheng Shi, Dailuo Zhang, Filip Biljecki, Weiming Zhuang, Qiming Liu, Cai Wu",
+    detail: "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27), Main Technical Track.",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2612.13178" },
+      { label: "PDF", href: "https://arxiv.org/pdf/2612.13178" },
+      { label: "GitHub", href: "https://github.com/MinweiZhao/GeoFedGNN" },
+    ],
+    note: "Extended preprint with supplementary material",
+    bibtex: `@inproceedings{zhao2027geofedgnn,
+  author    = {Zhao, Minwei and Xiang, Guangyu and Shi, Zhecheng and Zhang, Dailuo and Biljecki, Filip and Zhuang, Weiming and Liu, Qiming and Wu, Cai},
+  title     = {{GeoFedGNN}: Unifying Urban Graph Federation through Ownership-Conditioned Transfer},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}`,
+  },
+  {
+    year: "2027",
+    venue: "AAAI",
+    title: "Beyond Holdout Geometry: Graph-Context Profiling for Spatial GNN Validation",
+    authors:
+      "Minwei Zhao, Sitao Fang, Stephen Law, Guangyu Xiang, Dailuo Zhang, Yunlei Su, Jiawang Du, Cai Wu",
+    detail: "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27), Main Technical Track.",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2612.12496" },
+      { label: "PDF", href: "https://arxiv.org/pdf/2612.12496" },
+      { label: "GitHub", href: "https://github.com/MinweiZhao/GCP-CV" },
+    ],
+    note: "Extended preprint with technical appendix",
+    bibtex: `@inproceedings{zhao2027gcpcv,
+  author    = {Zhao, Minwei and Fang, Sitao and Law, Stephen and Xiang, Guangyu and Zhang, Dailuo and Su, Yunlei and Du, Jiawang and Wu, Cai},
+  title     = {Beyond Holdout Geometry: Graph-Context Profiling for Spatial {GNN} Validation},
+  booktitle = {Proceedings of the 41st AAAI Conference on Artificial Intelligence (AAAI-27)},
+  year      = {2027}
+}`,
+  },
+  {
     year: "2026",
     venue: "ECCV",
     title:

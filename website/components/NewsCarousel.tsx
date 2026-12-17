@@ -23,7 +23,17 @@ export default function NewsCarousel({ items }: { items: readonly NewsItem[] }) 
           <article className="news-item" key={item.id}>
             <time dateTime={item.dateTime}>{item.date}</time>
             <div className="news-story">
-              <a className="news-story-link" href={item.href} target="_blank" rel="noreferrer"><p>{item.text}</p><span className="news-source">{item.source}<span aria-hidden="true"> ↗</span></span></a>
+              {item.repository ? (
+                <div>
+                  <p>{item.text}</p>
+                  <div className="news-source" style={{ display: "flex", flexWrap: "wrap", gap: "0 1rem" }}>
+                    <a className="news-story-link" href={item.href} target="_blank" rel="noreferrer">{item.source}<span aria-hidden="true"> ↗</span></a>
+                    <a className="news-story-link" href={item.repository} target="_blank" rel="noreferrer">GitHub<span aria-hidden="true"> ↗</span></a>
+                  </div>
+                </div>
+              ) : (
+                <a className="news-story-link" href={item.href} target="_blank" rel="noreferrer"><p>{item.text}</p><span className="news-source">{item.source}<span aria-hidden="true"> ↗</span></span></a>
+              )}
               <NewsGallery images={item.images} />
             </div>
           </article>

@@ -17,12 +17,33 @@ export type NewsItem = {
   text: string;
   href: string;
   source: string;
+  repository?: string;
   images: readonly [NewsImage, ...NewsImage[]];
 };
 
 // Keep newest first; use only the date precision supported by the source.
 // The carousel displays at most 25 records, in groups of five.
 export const recentNews: readonly NewsItem[] = [
+  {
+    id: "aaai-geofedgnn",
+    date: "Dec 2026",
+    dateTime: "2026-12",
+    text: "GeoFedGNN was accepted at AAAI-27 and is now on arXiv. We show how agencies and boroughs can train a graph model together when each holds different data.",
+    href: "https://arxiv.org/abs/2612.13178",
+    source: "arXiv",
+    repository: "https://github.com/MinweiZhao/GeoFedGNN",
+    images: [newsMedia.geoFedPreview, newsMedia.geoFedLondon, newsMedia.geoFedPipeline],
+  },
+  {
+    id: "aaai-gcpcv",
+    date: "Dec 2026",
+    dateTime: "2026-12",
+    text: "Beyond Holdout Geometry was accepted at AAAI-27 and is now on arXiv. We use GCP-CV to test whether two similar-looking spatial splits can change which model ranks first.",
+    href: "https://arxiv.org/abs/2612.12496",
+    source: "arXiv",
+    repository: "https://github.com/MinweiZhao/GCP-CV",
+    images: [newsMedia.gcpPreview, newsMedia.gcpHoldouts, newsMedia.gcpPipeline],
+  },
   {
     id: "gba-gcs-release",
     date: "23 Sep 2026",

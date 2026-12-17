@@ -3,6 +3,60 @@ import type { NewsImage } from "./news";
 // PDF previews are direct raster crops of the actual papers, never reconstructed layouts.
 // Cities uses the lab’s published preview; the two older articles use journal covers.
 export const newsMedia = {
+  "geoFedPreview": {
+    "src": "/news/aaai-geofedgnn-preview.png",
+    "alt": "First page of the GeoFedGNN arXiv preprint with the authors, affiliations, abstract and introductory figure",
+    "caption": "AAAI-27 · Authors and abstract",
+    "width": 714,
+    "height": 844,
+    "kind": "paper",
+    "sourceHref": "https://arxiv.org/pdf/2612.13178"
+  },
+  "gcpPreview": {
+    "src": "/news/aaai-gcpcv-preview.png",
+    "alt": "First page of the Beyond Holdout Geometry arXiv preprint with the authors, affiliations, abstract and introductory figure",
+    "caption": "AAAI-27 · Authors and abstract",
+    "width": 714,
+    "height": 844,
+    "kind": "paper",
+    "sourceHref": "https://arxiv.org/pdf/2612.12496"
+  },
+  "geoFedLondon": {
+    "src": "/news/aaai-geofedgnn-london.png",
+    "alt": "Maps of London illustrating ownership of features, areas and combinations of the two in Lambeth and Southwark",
+    "caption": "London · Map © OpenStreetMap contributors",
+    "width": 1440,
+    "height": 1300,
+    "kind": "paper",
+    "sourceHref": "https://github.com/MinweiZhao/GeoFedGNN#readme"
+  },
+  "geoFedPipeline": {
+    "src": "/news/aaai-geofedgnn-pipeline.png",
+    "alt": "GeoFedGNN framework for vertical, horizontal and hybrid federation across agencies and boroughs",
+    "caption": "GeoFedGNN · Three ways to train together",
+    "width": 3435,
+    "height": 1693,
+    "kind": "paper",
+    "sourceHref": "https://github.com/MinweiZhao/GeoFedGNN/blob/main/docs/figures/geofedgnn-pipeline.png"
+  },
+  "gcpHoldouts": {
+    "src": "/news/aaai-gcpcv-holdouts.png",
+    "alt": "Random nodes, spatial blocks and distributed blocks as test sets, followed by two matched spatial splits",
+    "caption": "GCP-CV · Choosing test areas",
+    "width": 3282,
+    "height": 1583,
+    "kind": "paper",
+    "sourceHref": "https://github.com/MinweiZhao/GCP-CV/blob/main/assets/holdout-geometries.png"
+  },
+  "gcpPipeline": {
+    "src": "/news/aaai-gcpcv-pipeline.png",
+    "alt": "GCP-CV constructs spatial folds, scores graph context and compares models on matched splits",
+    "caption": "GCP-CV · Comparing matched splits",
+    "width": 2545,
+    "height": 1246,
+    "kind": "paper",
+    "sourceHref": "https://github.com/MinweiZhao/GCP-CV/blob/main/assets/pipeline.png"
+  },
   "eccvProof": {
     "src": "/news/eccv-2026-proof.png",
     "alt": "ECCV 2026 author proof showing the Urban Boundaries, Social Barriers title, authors, affiliations, complete abstract and Springer proceedings information",
